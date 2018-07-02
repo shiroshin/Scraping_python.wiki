@@ -24,23 +24,30 @@ mognodへのアクセスを確立するための関数
 プログラムを実行するcmdとは別のcmdでmogodを実行しておくこと
 ### データベース作成
 #### Making a Connection with MongoClient
-client = pymongo.MongoClient('localhost','27017')  
-もしくは，  
-clinet = pymongo.mongoClient('mongodb://localhost:27017/')  
+
+    client = pymongo.MongoClient('localhost','27017')  
+もしくは
+，  
+    clinet = pymongo.mongoClient('mongodb://localhost:27017/')  
 mongodbへのアクセスが確立される  
 
 #### Getting a Database  
-db = client.databese_name  
-もしくは，  
-db = client['databese_name']  
+
+    db = client.databese_name  
+もしくは，
+
+    db = client['databese_name']  
 databese_nameという名前のデータベースが作られる
 #### Getting a collection
-co = db.collection_name  
+
+    co = db.collection_name  
 もしくは，  
-db = client['collection_name']  
+
+    db = client['collection_name']  
 collection_nameという名前のコレクションが作成される
 ## Inserting a Document
-db.collection.insert({name:'aoi', gender:'f' })
+
+    db.collection.insert({name:'aoi', gender:'f' })
 ## find
 #### セレクター  
 fieldというフィールドがvalueと等しいドキュメントを検索する  
@@ -52,10 +59,15 @@ db.collection.find({field1: value1, $or:{field2: value2}} )
 
 ## 置換と$set
 ひとつか複数のフィールドの値を変更する場合は，$set修飾子を利用するのが最適  
-db.collection.update({field1: value1}, {$set: {field2: value2}})
+
+    db.collection.update({field1: value1}, {$set: {field2: value2}})
 
 ## 更新修飾子
 ### $inc
 $incを使うことによってフィールドの値をはやしたり，付の値で減らすことができる．  
-    db.collection.update({filed1: value1}, {$inc: {filed2: int}})  
+
+    db.collection.update({filed1: value1}, {$inc: {field2: int}})
+### $push
 $push修飾子を使うことによってフィールドに値を追加することができる．
+
+    db.collection.update({filed1: value1},{$push:{field2: char}})
