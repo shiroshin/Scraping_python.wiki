@@ -45,5 +45,17 @@ db.collection.insert({name:'aoi', gender:'f' })
 #### セレクター  
 fieldというフィールドがvalueと等しいドキュメントを検索する  
 db.collection.find({field: value})  
+
+ORを利用する場合は,$or演算子を使う  
+db.collection.find({field1: value1, $or:{field2: value2}} )
+
+
 ## 置換と$set
-ひとつか複数のフィールドの値を変更する場合は，$set修飾子を利用するのが最適
+ひとつか複数のフィールドの値を変更する場合は，$set修飾子を利用するのが最適  
+db.collection.update({field1: value1}, {$set: {field2: value2}})
+
+## 更新修飾子
+### $inc
+$incを使うことによってフィールドの値をはやしたり，付の値で減らすことができる．  
+    db.collection.update({filed1: value1}, {$inc: {filed2: int}})  
+$push修飾子を使うことによってフィールドに値を追加することができる．
