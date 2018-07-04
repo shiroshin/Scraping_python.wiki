@@ -66,8 +66,70 @@ db.collection.find({field1: value1, $or:{field2: value2}} )
 ### $inc
 $incを使うことによってフィールドの値をはやしたり，付の値で減らすことができる．  
 
-    db.collection.update({filed1: value1}, {$inc: {field2: int}})
+    db.collection.update({field1: value1}, {$inc: {field2: int}})
 ### $push
 $push修飾子を使うことによってフィールドに値を追加することができる．
 
-    db.collection.update({filed1: value1},{$push:{field2: char}})
+    db.collection.update({field1: value1},{$push:{field2: char}})
+
+### Upsert
+upsertはドキュメントが見つかった場合に更新を行い，なければ挿入を行う．  
+updateの３番目の引数を'true'に設定することによって利用することができる
+
+    db.collection.update({field1: value1}, {$inc: {field2: value2}}, true);
+
+### 複数同時更新
+4番目の引数をtrueにする．
+
+    db.collection.update({}, {$set:{field1: value1}}, false, true);
+
+## 検索
+findをより詳しく説明する．
+findで任意に設定できる第2引数は，取得したいフィールドのリストである．
+
+    db.collection.find(null, {field1: value1});
+
+デフォルトでは，_idフィールドは常に返却される．
+第2引数を
+
+    {name:1, _id: 0}
+と指定すれば，除外することができる．
+
+### sort
+昇順でソートを行いたい場合は，フィールドと1を指定する．
+
+    db.collection.find().sort({field1: 1})
+
+降順でソートを行いたい場合は，フィールドと-1を指定する．
+
+    db.collection.find().sort({field1: -1})
+
+### ページング
+ページングの結果は，limitメソッドやskipメソッドを利用して遂行できる．
+
+    db.collection.find().sort({field1: value1}).limit(2).skip(1)  
+
+### カウント
+collectionに対してcountを呼び出すことができる．
+条件にあったフィールドをカウントする．
+
+    db.collection.count({vampires: {$gt: 50}})
+
+    db.collection.find({vampires:{$gt: 50}}).count()
+
+## データモデリング
+joinはない．
+
+### 配列と埋め込みドキュメント
+MongoDBは，ドキュメントがファーストクラスオブジェクトとしての配列をサポートしている．多対１，多対多の関係を表現する際に役立つ．  
+ドキュメントはスカラ値であっても配列であっても構わない．findクエリーはどちらであっても動作する．
+
+    db.collection.insert({_id: ObjectId(""), name:'',
+                        manager: [ObjectId(""),
+                        ObjectId("")]})
+
+MongoDBは，埋め込みドキュメントをサポートしている．  
+埋め込みドキュメントは，クエリーにドット表記を使用できる．
+
+
+## どんなときにMongoDBを利用するか．
