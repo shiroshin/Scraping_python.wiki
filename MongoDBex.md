@@ -69,3 +69,21 @@ find()メソッドを利用する．
 
     for a in collection.find():
         print(a)
+#### CSVファイル読み込み
+openでcsvファイルを読み込む．  
+csv.DictReadeを使用して，ディクショナリへ読み込む．
+
+    import csv
+
+    datafile = open('csv名', 'r')
+    fieldnames =('field1', 'field2')
+
+    line = csv.DictReader(datafile, fieldnames = fieldnames, delimiter = ',')
+
+    for data in line:
+      collection.insert(data)
+
+    datafile.close()
+
+    for city in collection.find():
+      print(city)
