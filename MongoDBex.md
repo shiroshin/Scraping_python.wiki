@@ -71,7 +71,7 @@ find()メソッドを利用する．
         print(a)
 #### CSVファイル読み込み
 openでcsvファイルを読み込む．  
-csv.DictReadeを使用して，ディクショナリへ読み込む．
+csv.DictReaderを使用して，ディクショナリへ読み込む．
 
     import csv
 
