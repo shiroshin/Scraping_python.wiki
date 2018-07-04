@@ -64,7 +64,7 @@ db.collection.find({field1: value1, $or:{field2: value2}} )
 
 ## 更新修飾子
 ### $inc
-$incを使うことによってフィールドの値をはやしたり，付の値で減らすことができる．  
+$incを使うことによってフィールドの値を増やしたり，負の値で減らすことができる．  
 
     db.collection.update({field1: value1}, {$inc: {field2: int}})
 ### $push
