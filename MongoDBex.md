@@ -69,7 +69,7 @@ find()メソッドを利用する．
 
     for a in collection.find():
         print(a)
-#### CSVファイル読み込み
+### CSVファイル読み込み
 openでcsvファイルを読み込む．  
 csv.DictReaderを使用して，ディクショナリへ読み込む．
 
@@ -87,3 +87,11 @@ csv.DictReaderを使用して，ディクショナリへ読み込む．
 
     for city in collection.find():
       print(city)
+
+
+### CSVファイル出力
+DictWriterを使用する．
+
+    with open('export.csv', 'w', newline = '') as csvfile:
+    fieldnames = ['_id','name', 'Prefectoral capital']
+      writer = csv.DictWriter(csvfile, fieldnames = fieldnames)
