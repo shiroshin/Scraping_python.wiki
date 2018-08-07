@@ -129,8 +129,44 @@ Webサーバにアクセスする際のエラーは，大きく2種類に分け�
 502 Bad GateWay | ゲートウェイサーバが背後のサーバからエラーを受け取った
 503 Service Unavailable | サーバは一時的にリクエストを処理できない
 504 Gateway Timeout | ゲートウェイサーバーから背後のサーバへのリクエストがタイムアウトした
+
+### キャッシュに関するHTTPヘッダー
+
+HTTPヘッダー    |      説明
+------------|-----------
+Last-Modified| コンテンツの最終更新日を表す．
+ETag | コンテンツの識別子を表す．コンテンツが変わるとETagの値も変わる．
+Cache-Control| コンテンツをキャッシュしても良いかなど，キャッシュの方針を指示する．
+Pragma | Cache-Controlと似たものだったが，現在では後方互換のためだけに残されている．
+Expires　|　コンテンツの有効期限を表す．
+
 ### Cookie
 HTTPリクエスト・レスポンスに小さなデータを付加して送受信する仕組みである．  
 サーバがHTTPレスポンスのSet-Cookieヘッダーで値を送信すると，クライアントはその値を保存する．  
 クライアントが次回以降そのWebサイトにHTTPリクエストを送る際は，保存しておいた値をCookieヘッダーで送る．  
 サーバが利用者一人ひとりに異なるデータを送ることで，利用者を識別できる．
+
+### クロール先の変化
+クローラで取得したWebページからCSSセレクターやXPathで要素を取得する．存在していたはずの要素が存在していなかった場合は，変化が起きたと判断する．  
+
+要素は存在しているが，取得できる値が変化している場合がある．値を取得したいが空白しか取得できない場合がある．このような場合は，正規表現などで，取得した値が特定の条件を満たしていることを確認する．
+
+### pythonからメールを送信する
+
+標準ライブラリのemailモジュールとsmtplibモジュールを使う．
+
+
+```
+import smtplib
+from email.mime.text import MIMEText
+from email.header import Header
+
+msg = MIMEText('メールの本文')
+msg['Subject'] = Header('メールの件名', 'utf-8')
+msg['From'] = 'me@example.com'
+msg['To'] = 'you@example.com'
+
+with smtplib.SMTP_SSL('smtp.gmail.com') as smtp:
+　　smtp.login('ユーザー名', 'パスワード')
+　　smtp.send_message(msg)
+```
